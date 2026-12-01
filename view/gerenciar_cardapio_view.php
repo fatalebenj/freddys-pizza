@@ -4,40 +4,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerenciar livros</title>
+    <title>Gerenciar cardápio - Freddy Fazbear's Pizza</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
 </head>
 
 <body>
     <?php require 'view/header.php'; ?>
-    <main>>
-        <p><a href="cardapio.php">Ver como visitante</a></p>
-        <form action="salvarItem.php" method="post">
-            <label>Produto:</label><br>
-            <input type="text" name="produto" size="30" maxlength="80"><br>
-            <label>Valor:</label><br>
-            <input type="number" name="valor" size="30" maxlength="60"><br>
-            <label>imagem:</label><br>
-            <input type="file" name="imagem" size="30" maxlength="200"><br>
+    <main class="area-gerenciar">
+        <h1>Gerenciar cardápio</h1>
+        <p class="link-visitante"><a href="cardapio.php">Ver como visitante</a></p>
+
+        <form class="form-item" action="salvarItem.php" method="post" enctype="multipart/form-data">
+            <div class="campo">
+                <label for="produto">Produto:</label>
+                <input type="text" id="produto" name="produto" maxlength="80" required>
+            </div>
+            <div class="campo">
+                <label for="valor">Valor (R$):</label>
+                <input type="number" id="valor" name="valor" min="0" step="0.01" required>
+            </div>
+            <div class="campo">
+                <label for="imagem">Imagem:</label>
+                <input type="file" id="imagem" name="imagem" accept="image/png, image/jpeg, image/webp" required>
+            </div>
             <button type="submit">Cadastrar item</button>
         </form>
+
         <?php if (count($Itens) === 0): ?>
             <p>Nenhum item cadastrado ainda.</p>
         <?php else: ?>
             <table>
                 <thead>
                     <tr>
+                        <th>Imagem</th>
                         <th>Produto</th>
                         <th>Valor</th>
-                        <th>imagem</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($Itens as $Item): ?>
                         <tr>
-                            <td><?php echo $Item["produto"]; ?></td>
-                            <td><?php echo $Item["valor"]; ?></td>
-                            <td><img src="<?php echo $Item["motivo"]; ?>"></td>
+                            <td><img src="assets/produtos/<?php echo htmlspecialchars(rawurlencode($Item["imagem"])); ?>" alt="<?php echo htmlspecialchars($Item["produto"]); ?>"></td>
+                            <td><?php echo htmlspecialchars($Item["produto"]); ?></td>
+                            <td>R$ <?php echo number_format((float) $Item["valor"], 2, ",", "."); ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

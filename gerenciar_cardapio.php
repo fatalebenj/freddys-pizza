@@ -1,4 +1,5 @@
 <?php
+require 'protegido.php';
 require 'model/Item.php';
 
 $Itens = listarItem();
