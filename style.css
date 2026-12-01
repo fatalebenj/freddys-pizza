@@ -9,7 +9,8 @@ body {
 }
 
 #head1, footer {
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-family: 'Arial Narrow Bold', sans-serif;
+    font-weight: 400;
     display: flex;
     color: white;
     background-color: #8A2A78;
@@ -94,6 +95,7 @@ main img#freddy {
 main h1 {
     margin: 30px 0 0 100px;
     font-weight: 800;
+    font-family: 'Noto Serif';
     font-size: 28pt;
     color: rgb(255, 253, 243);
 }
@@ -104,6 +106,7 @@ main .formcontato {
 
 main label {
     color: rgb(255, 253, 243);
+    font-family: 'Noto Serif';
     font-weight: 700;
     font-size: 20pt;
 
@@ -280,4 +283,13 @@ footer h4 {
     font-family: 'Young Serif';
     background-color: rgb(238, 227, 176);
     width: fit-content;
+}
+
+.area-cardapio {
+    width: 98.8%;
+    border-radius: 0%;
+}
+
+.area-cardapio h1 {
+    color: rgb(255, 253, 243);
 }

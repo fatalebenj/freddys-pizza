@@ -12,7 +12,7 @@
         <main class="area-admin">
             <h1>Oi, <i><?php echo $usuario;?></i>!</h1>
             <div class="container-botoes">
-                <a href="gerenciar_catalogo.php"><button class="adm-actions" id="botaoCardápio">
+                <a href="gerenciar_cardapio.php"><button class="adm-actions" id="botaoCardápio">
                     <img src="assets/menu_icon.png" width="150">
                     Gerenciar cardárpio
                 </button></a>
