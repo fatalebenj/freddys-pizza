@@ -399,3 +399,17 @@ footer h4 {
     display: block;
     margin: 0 auto;
 }
+
+summary.adicionar-label{
+    font-size: 16pt;
+    font-weight: 600;
+}
+
+a.editaritem-btn {
+    background-color: rgb(151, 234, 83);
+}
+
+
+a.excluiritem-btn {
+    background-color: rgb(234, 83, 83);
+}

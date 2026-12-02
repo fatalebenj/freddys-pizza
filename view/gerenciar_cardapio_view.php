@@ -8,28 +8,31 @@
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
 </head>
+
 <body>
     <?php require 'view/header.php'; ?>
     <main class="area-gerenciar">
         <h1>Gerenciar cardápio</h1>
         <p class="link-visitante"><a href="cardapio.php">Ver como visitante</a></p>
 
-        <form class="form-item" action="salvarItem.php" method="post" enctype="multipart/form-data">
-            <div class="campo">
-                <label for="produto">Produto:</label>
-                <input type="text" id="produto" name="produto" maxlength="80" required>
-            </div>
-            <div class="campo">
-                <label for="valor">Valor (R$):</label>
-                <input type="number" id="valor" name="valor" min="0" step="0.01" required>
-            </div>
-            <div class="campo">
-                <label for="imagem">Imagem:</label>
-                <input type="file" id="imagem" name="imagem" accept="image/png, image/jpeg, image/webp" required>
-            </div>
-            <button type="submit">Cadastrar item</button>
-        </form>
-
+        <details>
+            <summary class="adicionar-label">Adicionar item</summary>
+            <form class="form-item" action="salvarItem.php" method="post" enctype="multipart/form-data">
+                <div class="campo">
+                    <label for="produto">Produto:</label>
+                    <input type="text" id="produto" name="produto" maxlength="80" required>
+                </div>
+                <div class="campo">
+                    <label for="valor">Valor (R$):</label>
+                    <input type="number" id="valor" name="valor" min="0" step="0.01" required>
+                </div>
+                <div class="campo">
+                    <label for="imagem">Imagem:</label>
+                    <input type="file" id="imagem" name="imagem" accept="image/png, image/jpeg, image/webp" required>
+                </div>
+                <button type="submit">Cadastrar item</button>
+            </form>
+        </details>
         <?php if (count($Itens) === 0): ?>
             <p>Nenhum item cadastrado ainda.</p>
         <?php else: ?>
@@ -45,11 +48,15 @@
                 <tbody>
                     <?php foreach ($Itens as $indice => $Item): ?>
                         <tr>
-                            <td><img src="assets/produtos/<?php echo rawurlencode($Item["imagem"]); ?>" alt="<?php echo $Item["produto"]; ?>" height="100"></td>
-                            <td><?php echo $Item["produto"];?></td>
+                            <td><img src="assets/produtos/<?php echo rawurlencode($Item["imagem"]); ?>"
+                                    alt="<?php echo $Item["produto"]; ?>" height="100"></td>
+                            <td><?php echo $Item["produto"]; ?></td>
                             <td>R$ <?php echo $Item["valor"]; ?></td>
-                            <td><a href="editarItem.php?i=<?php echo $indice; ?>"><img src="assets/editar_icon.png" alt="Editar" title="Editar"></a>
-                            <a href="excluirItem.php?i=<?php echo $indice; ?>" onclick="return confirm('Excluir este item?')"><img src="assets/excluir_icon.png" alt="Excluir" title="Excluir"></a></td>
+                            <td><a href="editarItem.php?i=<?php echo $indice; ?>" class="editaritem-btn">
+                                <img src="assets/editar_icon.png" alt="Editar"title="Editar"></a>
+                                <a href="excluirItem.php?i=<?php echo $indice; ?>"onclick="return confirm('Excluir este item?')" class="excluiritem-btn">
+                                <img src="assets/excluir_icon.png" alt="Excluir" title="Excluir"></a>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
