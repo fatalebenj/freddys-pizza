@@ -49,7 +49,7 @@
                     <?php foreach ($Itens as $indice => $Item): ?>
                         <tr>
                             <td><img src="assets/produtos/<?php echo rawurlencode($Item["imagem"]); ?>"
-                                    alt="<?php echo $Item["produto"]; ?>" height="100" class="imgproduto"></td>
+                                    alt="<?php echo $Item["produto"]; ?>" height="100" class="img-produto"></td>
                             <td><?php echo $Item["produto"]; ?></td>
                             <td>R$ <?php echo $Item["valor"]; ?></td>
                             <td>

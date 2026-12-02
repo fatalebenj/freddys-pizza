@@ -313,40 +313,43 @@ footer h4 {
 }
 
 .card-item {
-    position: relative;
-    aspect-ratio: 1 / 1;       /* deixa o card quadrado */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
     border-radius: 16px;
-    overflow: hidden;
-    background-color: #290044;
+    background-color: rgb(49, 2, 72);
     box-shadow: rgba(41, 0, 68, 0.7) 0px 8px 24px;
+    transition: transform 0.25s, box-shadow 0.25s;
 }
 
+
+/* a moldura da foto */
 .card-item img {
     width: 100%;
-    height: 100%;
-    object-fit: cover;        
+    aspect-ratio: 4 / 3;       /* formato da moldura; o card todo fica quase quadrado */
+    object-fit: contain;         /* preenche a moldura sem esticar */
+    border-radius: 12px;
     display: block;
-    transition: transform 0.3s;
 }
 
+/* as linhas de texto embaixo */
 .card-info {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 40px 12px 12px;
     text-align: left;
-    background: linear-gradient(to top, rgba(41, 0, 68, 0.95), rgba(41, 0, 68, 0));
+    padding: 0 4px 4px;
 }
 
 .card-info h3 {
     margin: 0;
-    font-size: 14pt;
+    font-family: 'Young Serif', serif;
+    font-weight: 400;
+    font-size: 13pt;
+    line-height: 1.2;
     color: rgb(255, 253, 243);
 }
 
 .card-info p {
-    margin: 4px 0 0 0;
+    margin: 6px 0 0 0;
     font-weight: bold;
     color: rgb(238, 227, 176);
 }
@@ -506,4 +509,47 @@ a.excluiritem-btn:hover {
     object-fit: cover;   /* preenche a caixa sem esticar (corta o que sobrar) */
     border-radius: 8px;
     display: block;
+}
+
+/* BARRA DE BUSCA */
+.pesquisa {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 520px;
+}
+
+.pesquisa input[type="text"] {
+    flex: 1;
+    margin: 0;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 30px;
+    font-size: 10pt;
+    background-color: rgb(255, 253, 243);
+    color: #290044;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.pesquisa button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.pesquisa button img {
+    width: 20px;
+    height:20px;
+}
+
+
+.area-cardapio p {
+    margin-top: 30px;
 }

@@ -30,7 +30,7 @@
         <h1>nosso cardápio</h1>
         <form class="pesquisa" action="cardapio.php" method="get">
             <input type="text" name="busca" placeholder="Pesquise algum item..." value="<?php echo $busca; ?>">
-            <input type="image" src="assets/procurar_icon.png" width="80">
+            <button type="submit"> <img src="assets/procurar_icon.png" width="80"> </button>
         </form>
 
         <?php if (count($Itens) === 0): ?>
