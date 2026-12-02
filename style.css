@@ -156,6 +156,15 @@ footer {
     gap: 10px;
 }
 
+/* logo e primeiro h4 na mesma linha, com espaço entre eles */
+.footer-linha {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 6px;
+}
+
 .footer-sep {
     color: #290044;
 }
