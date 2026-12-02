@@ -1,18 +1,25 @@
 <?php
+// CONTROLLER que cadastra um item pela página do organizador.
 require "protegido.php";
 require "model/Item.php";
 
-$produto = $_POST["produto"];
-$valor   = $_POST["valor"];
+$produto = $_POST["produto"] ?? "";
+$valor   = $_POST["valor"] ?? "";
 
-if ($produto === "" || $valor === "" || !isset($_FILES["imagem"])) {
-    echo "Preencha todos os campos. <a href='gerenciar_cardapio.php'>Voltar</a>";
+$erro = validarItem($produto, $valor);
+if ($erro != "") {
+    echo $erro . " <a href='gerenciar_cardapio.php'>Voltar</a>";
+    exit;
+}
+
+if (!isset($_FILES["imagem"])) {
+    echo "Envie uma imagem. <a href='gerenciar_cardapio.php'>Voltar</a>";
     exit;
 }
 
 $nomeImagem = SalvarImagemProduto($_FILES["imagem"]);
 if ($nomeImagem === false) {
-    echo "Não foi possível enviar a imagem. Use JPG, PNG ou WEBP de até 5 MB. <a href='gerenciar_cardapio.php'>Voltar</a>";
+    echo "Não foi possível enviar a imagem. Use JPG, PNG ou WEBP. <a href='gerenciar_cardapio.php'>Voltar</a>";
     exit;
 }
 

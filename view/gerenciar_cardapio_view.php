@@ -49,13 +49,17 @@
                     <?php foreach ($Itens as $indice => $Item): ?>
                         <tr>
                             <td><img src="assets/produtos/<?php echo rawurlencode($Item["imagem"]); ?>"
-                                    alt="<?php echo $Item["produto"]; ?>" height="100"></td>
+                                    alt="<?php echo $Item["produto"]; ?>" height="100" class="imgproduto"></td>
                             <td><?php echo $Item["produto"]; ?></td>
                             <td>R$ <?php echo $Item["valor"]; ?></td>
-                            <td><a href="editarItem.php?i=<?php echo $indice; ?>" class="editaritem-btn">
-                                <img src="assets/editar_icon.png" alt="Editar"title="Editar"></a>
-                                <a href="excluirItem.php?i=<?php echo $indice; ?>"onclick="return confirm('Excluir este item?')" class="excluiritem-btn">
-                                <img src="assets/excluir_icon.png" alt="Excluir" title="Excluir"></a>
+                            <td>
+                                <div class="cardapio-actions">
+                                    <a href="editarItem.php?i=<?php echo $indice; ?>" class="btn editaritem-btn">
+                                        <img src="assets/editar_icon.png" alt="Editar" title="Editar" width="40"></a>
+                                    <a href="excluirItem.php?i=<?php echo $indice; ?>"
+                                        onclick="return confirm('Excluir este item?')" class="btn excluiritem-btn">
+                                        <img src="assets/excluir_icon.png" alt="Excluir" title="Excluir" width="40"></a>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>

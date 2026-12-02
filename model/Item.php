@@ -47,7 +47,6 @@ function listarItem() {
     return $Itens;
 }
 
-// ---------- PARTE 5: edição e exclusão ----------
 
 // Reescreve o arquivo inteiro com a lista recebida (sem FILE_APPEND).
 function gravarItens($Itens) {
@@ -71,7 +70,7 @@ function apagarImagemProduto($imagem, $Itens) {
     }
 }
 
-// Devolve um item só (pela posição na lista) ou null se a posição não existir.
+// Devolve um item só (pela posição na lista) ou null se a posição não existir. usado pelo editar/atualizar. nn é o msm de procurar no cardapio normal
 function buscarItem($indice) {
     $Itens = listarItem();
     if (!isset($Itens[$indice])) {
@@ -106,4 +105,35 @@ function atualizarItem($indice, $produto, $valor, $imagem) {
             apagarImagemProduto($imagemAntiga, $Itens);
         }
     }
+}
+
+function validarItem($produto, $valor) {
+    if ($produto == "" || $valor == "") {
+        return "Preencha todos os campos.";
+    }
+    if (strpos($produto, "|") !== false) {
+        return "Não use o caractere | no nome do produto.";
+    }
+    if (!is_numeric($valor)) {
+        return "O valor precisa ser um número.";
+    }
+    if ($valor < 0) {
+        return "O valor não pode ser negativo.";
+    }
+    return "";}
+
+    // Devolve só os itens cujo nome contém o texto buscado (sem diferenciar maiúsculas).
+function buscarItens($termo) {
+    //barra de pequisa do cardapio view
+    $Itens = listarItem();
+    if ($termo == "") {
+        return $Itens;
+    }
+    $encontrados = [];
+    foreach ($Itens as $Item) {
+        if (stripos($Item["produto"], $termo) !== false) {
+            $encontrados[] = $Item;
+        }
+    }
+    return $encontrados;
 }

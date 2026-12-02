@@ -1,5 +1,4 @@
 <?php
-
 // CONTROLLER que grava a edição de um item.
 require 'protegido.php';
 require 'model/Item.php';
@@ -16,16 +15,9 @@ if ($itemAtual == null) {
 
 $voltar = "<a href='editarItem.php?i=" . urlencode($indice) . "'>Voltar</a>";
 
-if ($produto == "" || $valor == "") {
-    echo "Preencha todos os campos. " . $voltar;
-    exit;
-}
-if (!is_numeric($valor)) {
-    echo "O valor precisa ser um número. " . $voltar;
-    exit;
-}
-if (strpos($produto, "|") !== false) {
-    echo "Não use o caractere | no nome do produto. " . $voltar;
+$erro = validarItem($produto, $valor);
+if ($erro != "") {
+    echo $erro . " " . $voltar;
     exit;
 }
 
