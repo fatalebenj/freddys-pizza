@@ -48,7 +48,8 @@
                             <td><img src="assets/produtos/<?php echo rawurlencode($Item["imagem"]); ?>" alt="<?php echo $Item["produto"]; ?>" height="100"></td>
                             <td><?php echo $Item["produto"];?></td>
                             <td>R$ <?php echo $Item["valor"]; ?></td>
-                            <td><a href=""></a><a href=""></a></td>
+                            <td><a href="editarItem.php"><img src="assets/editar_icon.png"></a>
+                            <a href="excluirItem.php"><img src="assets/excluir_icon.png"></a></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
