@@ -151,7 +151,6 @@ footer {
 }
 
 .footer-info {
-    display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
@@ -327,7 +326,6 @@ footer h4 {
 /* a moldura da foto */
 .card-item img {
     width: 100%;
-    aspect-ratio: 4 / 3;       /* formato da moldura; o card todo fica quase quadrado */
     object-fit: contain;         /* preenche a moldura sem esticar */
     border-radius: 12px;
     display: block;

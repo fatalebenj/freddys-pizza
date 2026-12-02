@@ -1,1 +1,16 @@
-pizza|50|pizza6b1093506531e.png|
+Pizza de Calabresa|72|calabresa6b109c2b9c58b.jpeg|
+Pizza de Frango|72|frango6b109c40f1fdf.jpeg|
+Pizza de Queijo Mussarela|72|mussarela6b109cb962259.jpeg|
+Pizza de Pepperoni|72|pepperoni6b109cd5d3e48.jpeg|
+Pizza Portuguesa|80|portuguesa6b109cf902ac0.jpeg|
+Pizza Margherita|72|marguerita6b109d22e6746.jpeg|
+Pizza Quatro Queijos|80|quatro queijos6b109d4cb3314.jpeg|
+Pizza de Milho e Bacon|80|milho e bacon6b109d8da9bd0.jpeg|
+Pizza Vegana|80|vegana6b109dad66f19.jpeg|
+Pizza de Queijo de Búfala|90|queijo de bufala6b109e06a6576.jpeg|
+Coca-Cola Zero Açúcar Lata|10| coca6b10a06102dda.jpeg|
+Sprite Lata|10|sprite6b10a06f8ca7b.jpeg|
+Itubaína Lata|8|itubaina6b10a08f4461a.jpeg|
+Dolly Guaraná 2L|14|dolly 6b10a0ad08da7.jpeg|
+Schwepps Água Tônica Lata|10|schweppes6b10a0e00800c.jpeg|
+Beats Red Mix Lata|11|beats red mix6b10a0f8ba227.jpeg|
