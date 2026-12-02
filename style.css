@@ -370,8 +370,9 @@ footer h4 {
     padding: 8px 12px;
 }
 
-.area-gerenciar th:nth-child(1) { width: 130px; }
+.area-gerenciar th:nth-child(1) { width: 200px; }
 .area-gerenciar th:nth-child(3) { width: 120px; }
+.area-gerenciar th:nth-child(4) { width: 50px; }
 
 .area-gerenciar td {
     background-color: rgb(49, 2, 72);

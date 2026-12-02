@@ -2,8 +2,8 @@
 require "protegido.php";
 require "model/Item.php";
 
-$produto = trim($_POST["produto"] ?? "");
-$valor   = trim($_POST["valor"] ?? "");
+$produto = $_POST["produto"];
+$valor   = $_POST["valor"];
 
 if ($produto === "" || $valor === "" || !isset($_FILES["imagem"])) {
     echo "Preencha todos os campos. <a href='gerenciar_cardapio.php'>Voltar</a>";

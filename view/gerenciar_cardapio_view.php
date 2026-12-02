@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="style.css">
     <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
 </head>
-
 <body>
     <?php require 'view/header.php'; ?>
     <main class="area-gerenciar">
@@ -40,14 +39,16 @@
                         <th>Imagem</th>
                         <th>Produto</th>
                         <th>Valor</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($Itens as $Item): ?>
                         <tr>
-                            <td><img src="assets/produtos/<?php echo htmlspecialchars(rawurlencode($Item["imagem"])); ?>" alt="<?php echo htmlspecialchars($Item["produto"]); ?>"></td>
-                            <td><?php echo htmlspecialchars($Item["produto"]); ?></td>
-                            <td>R$ <?php echo number_format((float) $Item["valor"], 2, ",", "."); ?></td>
+                            <td><img src="assets/produtos/<?php echo rawurlencode($Item["imagem"]); ?>" alt="<?php echo $Item["produto"]; ?>" height="100"></td>
+                            <td><?php echo $Item["produto"];?></td>
+                            <td>R$ <?php echo $Item["valor"]; ?></td>
+                            <td><a href=""></a><a href=""></a></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

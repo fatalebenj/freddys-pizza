@@ -17,7 +17,7 @@ function SalvarImagemProduto($arquivo) {
     $nomeimg = pathinfo($arquivo["name"], PATHINFO_FILENAME);
     $extensao = strtolower(pathinfo($arquivo["name"], PATHINFO_EXTENSION));
     
-    if ($extensao != "jpg" || $extensao != "jpeg" || $extensao != "png" || $extensao != "webp") {
+    if ($extensao != "jpg" && $extensao != "jpeg" && $extensao != "png" && $extensao != "webp") {
         return false;
     }
 
