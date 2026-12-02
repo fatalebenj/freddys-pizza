@@ -6,9 +6,10 @@ $email = $_POST ['email'];
 $mensagem = $_POST['mensagem'];
  
 
-if ($nome == "" || $telefone == "" || $email == "" || $mensagem == "") {
-    echo "Preencha todos os campos. <a href='index.html'>Voltar</a>";
-    exit;
+$erro = validarMensagem($nome, $email, $telefone, $mensagem);
+if ($erro != "") {
+echo $erro . " <a href='index.html'>Voltar</a>";
+exit;
 }
 
 SalvarMensagem($nome, $telefone, $email, $mensagem);

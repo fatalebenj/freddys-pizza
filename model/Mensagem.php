@@ -3,8 +3,20 @@
 # THACILA
 function SalvarMensagem ($nome, $telefone, $email, $mensagem) {
     $linha = $nome . "|" . $telefone . "|" . $email . "|" . $mensagem ."\n";
-    file_put_contents("mensagens.txt", $linha, FILE_APPEND);
+    file_put_contents(__DIR__ . "/../mensagens.txt", $linha, FILE_APPEND);
 
+}
+function validarMensagem($nome, $email, $telefone, $mensagem) {
+if ($nome == "" || $email == "" || $telefone == "" || $mensagem == "") {
+return "Preencha todos os campos.";
+}
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+return "E-mail inválido.";
+}
+if (!ctype_digit($telefone) || strlen($telefone) < 10 || strlen($telefone) > 11) {
+return "Telefone inválido: digite só números, com DDD.";
+}
+return "";
 }
 function FormularioDeMensagens(){
 #MUDEI O NOME DA FUNÇÃO (ESTAVA CONTATOS) E MUDEI O NOME DA VARIAVEL DE MENSAGEM PRA MENSAGENS

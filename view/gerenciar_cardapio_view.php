@@ -43,13 +43,13 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($Itens as $Item): ?>
+                    <?php foreach ($Itens as $indice => $Item): ?>
                         <tr>
                             <td><img src="assets/produtos/<?php echo rawurlencode($Item["imagem"]); ?>" alt="<?php echo $Item["produto"]; ?>" height="100"></td>
                             <td><?php echo $Item["produto"];?></td>
                             <td>R$ <?php echo $Item["valor"]; ?></td>
-                            <td><a href="editarItem.php"><img src="assets/editar_icon.png"></a>
-                            <a href="excluirItem.php"><img src="assets/excluir_icon.png"></a></td>
+                            <td><a href="editarItem.php?i=<?php echo $indice; ?>"><img src="assets/editar_icon.png" alt="Editar" title="Editar"></a>
+                            <a href="excluirItem.php?i=<?php echo $indice; ?>" onclick="return confirm('Excluir este item?')"><img src="assets/excluir_icon.png" alt="Excluir" title="Excluir"></a></td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

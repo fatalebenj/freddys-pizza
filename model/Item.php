@@ -46,3 +46,64 @@ function listarItem() {
     }
     return $Itens;
 }
+
+// ---------- PARTE 5: edição e exclusão ----------
+
+// Reescreve o arquivo inteiro com a lista recebida (sem FILE_APPEND).
+function gravarItens($Itens) {
+    $texto = "";
+    foreach ($Itens as $Item) {
+        $texto = $texto . $Item["produto"] . "|" . $Item["valor"] . "|" . $Item["imagem"] . "|" . "\n";
+    }
+    file_put_contents(__DIR__ . "/../itens.txt", $texto);
+}
+
+// Apaga o arquivo de imagem, desde que nenhum outro item use o mesmo arquivo.
+function apagarImagemProduto($imagem, $Itens) {
+    foreach ($Itens as $Item) {
+        if ($Item["imagem"] === $imagem) {
+            return;
+        }
+    }
+    $caminho = PASTA_PRODUTOS . basename($imagem);
+    if ($imagem !== "" && is_file($caminho)) {
+        unlink($caminho);
+    }
+}
+
+// Devolve um item só (pela posição na lista) ou null se a posição não existir.
+function buscarItem($indice) {
+    $Itens = listarItem();
+    if (!isset($Itens[$indice])) {
+        return null;
+    }
+    return $Itens[$indice];
+}
+
+// Lê tudo, tira o item com unset e grava tudo de novo.
+function excluirItem($indice) {
+    $Itens = listarItem();
+    if (isset($Itens[$indice])) {
+        $imagem = $Itens[$indice]["imagem"];
+        unset($Itens[$indice]);
+        gravarItens($Itens);
+        apagarImagemProduto($imagem, $Itens);
+    }
+}
+
+// Troca o item daquela posição por um novo e grava tudo de volta.
+function atualizarItem($indice, $produto, $valor, $imagem) {
+    $Itens = listarItem();
+    if (isset($Itens[$indice])) {
+        $imagemAntiga = $Itens[$indice]["imagem"];
+        $Itens[$indice] = [
+            "produto" => $produto,
+            "valor"   => $valor,
+            "imagem"  => $imagem
+        ];
+        gravarItens($Itens);
+        if ($imagemAntiga !== $imagem) {
+            apagarImagemProduto($imagemAntiga, $Itens);
+        }
+    }
+}

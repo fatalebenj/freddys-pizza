@@ -14,7 +14,7 @@
             <div class="container-botoes">
                 <a href="gerenciar_cardapio.php"><button class="adm-actions" id="botaoCardápio">
                     <img src="assets/menu_icon.png" width="150">
-                    Gerenciar cardárpio
+                    Gerenciar cardápio
                 </button></a>
                 <a href="mensagens.php"><button class="adm-actions" id="botaoMensagens">
                     <img src="assets/mensagens_icon.png" width="150">

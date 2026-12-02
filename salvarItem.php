@@ -12,7 +12,7 @@ if ($produto === "" || $valor === "" || !isset($_FILES["imagem"])) {
 
 $nomeImagem = SalvarImagemProduto($_FILES["imagem"]);
 if ($nomeImagem === false) {
-    echo "Não foi possível enviar a imagem. Use JPG, PNG, WEBP ou GIF de até 5 MB. <a href='gerenciar_cardapio.php'>Voltar</a>";
+    echo "Não foi possível enviar a imagem. Use JPG, PNG ou WEBP de até 5 MB. <a href='gerenciar_cardapio.php'>Voltar</a>";
     exit;
 }
 
