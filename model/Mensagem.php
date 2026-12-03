@@ -27,7 +27,6 @@ function validarMensagem($nome, $email, $telefone, $mensagem)
 }
 function FormularioDeMensagens()
 {
-    #MUDEI O NOME DA FUNÇÃO (ESTAVA CONTATOS) E MUDEI O NOME DA VARIAVEL DE MENSAGEM PRA MENSAGENS
     $arquivo = __DIR__ . "/../mensagens.txt";
     if (file_exists($arquivo)) {
         $linhas = file($arquivo, FILE_IGNORE_NEW_LINES);
